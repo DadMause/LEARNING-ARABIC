@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вивчення арабської мови — Y2K Edition (2003)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="y2k-stars" aria-hidden="true">
+        <span>✦</span><span>★</span><span>✦</span><span>✧</span><span>★</span><span>✦</span>
+    </div>
+    <main class="win-window">
+        <div class="win-titlebar">
+            <div class="win-title-text">
+                <span class="arabic-banner" dir="rtl">تَعَلُّمُ اللُّغَةِ الْعَرَبِيَّةِ</span>
+                <span class="year-badge">2003</span>
+            </div>
+            <div class="win-controls" aria-hidden="true">
+                <button type="button" class="win-btn">_</button>
+                <button type="button" class="win-btn">□</button>
+                <button type="button" class="win-btn">×</button>
+            </div>
+        </div>
+        <div class="win-menubar">
+            <span>Файл</span>
+            <span>Словник (10 слів)</span>
+            <span>Довідка</span>
+            <span class="status-pill">ONLINE</span>
+        </div>
+        <div class="app-body">
+            <div class="flashcard" id="wordCard" title="Натисніть на картку, щоб перевірити переклад">
+                <div class="card-sparkle top-left">✦</div>
+                <div class="card-sparkle bottom-right">✦</div>
+                <div class="card-badge">Натисніть на картку для перевірки</div>
+                <div class="arabic-word" id="arabicWord" dir="rtl">مَرْحَبًا</div>
+                <div class="transcription" id="wordTranscription">[мархабан]</div>
+                <div class="card-feedback" id="cardFeedback"></div>
+            </div>
+            <div class="step-controls">
+                <button type="button" class="nav-arrow" id="prevBtn" title="Попереднє слово">←</button>
+                <span class="step-counter" id="stepCounter">1/10</span>
+                <button type="button" class="nav-arrow" id="nextBtn" title="Наступне / Перевірити">→</button>
+            </div>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="translationInput"
+                    class="translation-input"
+                    placeholder="Введіть переклад українською..."
+                    autocomplete="off"
+                >
+                <div class="validation-msg" id="validationMsg"></div>
+            </div>
+            <button type="button" class="y2k-action-btn" id="checkBtn">
+                ПЕРЕВІРИТИ ПЕРЕКЛАД ★
+            </button>
+            <section class="stats-panel">
+                <h2 class="stats-title">Статистика</h2>
+                <div class="stats-grid">
+                    <div class="stat-box correct-box">
+                        <span class="stat-label">Вірно</span>
+                        <span class="stat-value" id="correctCount">0</span>
+                    </div>
+                    <div class="stat-box wrong-box">
+                        <span class="stat-label">Невірно</span>
+                        <span class="stat-value" id="wrongCount">0</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="modal-overlay" id="resultModal">
+        <div class="win-window modal-window">
+            <div class="win-titlebar">
+                <div class="win-title-text">
+                    <span>Результат тестування — Рівень знань</span>
+                </div>
+                <div class="win-controls">
+                    <button type="button" class="win-btn" id="closeModalX">×</button>
+                </div>
+            </div>
+            <div class="modal-content">
+                <div class="modal-arabic-medal" dir="rtl" id="modalArabicRank">مُمْتَاز!</div>
+                <h3 class="modal-level-title" id="levelTitle">Рівень: Початківець</h3>
+                <p class="modal-level-desc" id="levelDescription">Опис результату</p>
+                <div class="modal-summary">
+                    <div class="summary-item green">Вірно: <strong id="finalCorrect">0</strong></div>
+                    <div class="summary-item red">Невірно: <strong id="finalWrong">0</strong></div>
+                    <div class="summary-item blue">Точність: <strong id="finalPercent">0%</strong></div>
+                </div>
+                <button type="button" class="y2k-action-btn restart-btn" id="restartBtn">
+                    ПРОЙТИ ЩЕ РАЗ ↻
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
